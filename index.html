@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FeeDesk — Ritu's fee register, worked by an agent she can stop and undo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="seal" aria-hidden="true">FD</div>
+    <div>
+      <h1>FeeDesk</h1>
+      <p class="tag">Ritu Sharma teaches maths to 24 students in 3 batches. Two jobs eat her evenings: chasing November's fees, and answering the same parent questions. FeeDesk does both — and stops, out loud, at everything it is unsure of.</p>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="pill pill-sample">SAMPLE DATA — RITU AND HER STUDENTS ARE INVENTED FOR THIS DEMO</span>
+    <span class="pill" id="statusPill">DESK · NOT STARTED</span>
+  </div>
+</header>
+
+<section class="story" aria-label="The story in three lines">
+  <div class="story-cell">
+    <h2>The problem</h2>
+    <p>Every month Ritu copies her paper register into WhatsApp messages, one parent at a time, and retypes the same answers about timings, fees and holidays every evening.</p>
+  </div>
+  <div class="story-arrow" aria-hidden="true">→</div>
+  <div class="story-cell">
+    <h2>What FeeDesk does</h2>
+    <p>It reads the register and drafts each reminder from that student's own row — fee, part payment, language. Parents' questions are answered only from Ritu's published facts, with the source shown. Nothing is sent without her tap.</p>
+  </div>
+  <div class="story-arrow" aria-hidden="true">→</div>
+  <div class="story-cell">
+    <h2>The outcome</h2>
+    <p>On this sample register: 8 drafts ready for her tap, 6 students correctly left alone, 4 rows stopped and explained — a duplicate, a likely typo, a missing number, a name shared by three boys.</p>
+  </div>
+</section>
+
+<section class="lenses" aria-label="How FeeDesk is judged">
+  <div class="lens"><h3>Failure modes</h3><p>A duplicate row, a Rs 200 typo, a missing phone number, two Rohan Vermas — the agent stops on each and says why, instead of sending a wrong message.</p></div>
+  <div class="lens"><h3>Human oversight</h3><p>Every draft waits. Nothing is sent — in a real setup or this sandbox — until Ritu taps approve on that exact message.</p></div>
+  <div class="lens"><h3>Intervention</h3><p>The STOP button halts draft preparation mid-register. Rows not yet checked stay unchecked, and the halt is written in the log.</p></div>
+  <div class="lens"><h3>Reversibility</h3><p>Every action sits in the log with an undo. Approvals and sends can be taken back, one step at a time, in order.</p></div>
+</section>
+
+<main class="desk-grid">
+  <section class="panel" aria-label="Fee register">
+    <div class="panel-head"><h2>November fee register <span class="dim">18 rows · sample data</span></h2></div>
+    <div id="batchBars"></div>
+    <ul class="register-list" id="registerList"></ul>
+  </section>
+
+  <div>
+    <section class="panel" aria-label="Drafts">
+      <div class="panel-head">
+        <h2>Reminders <span class="dim">the agent drafts, Ritu sends</span></h2>
+      </div>
+      <div class="controls">
+        <button class="btn-run" id="prepareBtn">Prepare drafts from the register</button>
+        <button class="btn-stop" id="stopBtn" disabled>STOP</button>
+      </div>
+      <p class="controls-note">Preparation works row by row. STOP works while it runs. A draft below is a real draft from the engine — approve it, mark it sent (sandbox only), or undo from the log.</p>
+      <div id="draftsBox"><p class="dim">No drafts yet. Press “Prepare drafts”.</p></div>
+    </section>
+
+    <section class="panel" aria-label="Action log">
+      <div class="panel-head">
+        <h2>Action log <span class="dim">everything, in order</span></h2>
+        <button class="btn-undo" id="undoBtn" disabled>Undo last action</button>
+      </div>
+      <ul class="log-list" id="logList"><li class="dim">Nothing has happened yet.</li></ul>
+    </section>
+  </div>
+
+  <section class="panel" aria-label="Parent questions">
+    <div class="panel-head"><h2>Parents ask <span class="dim">answered only from Ritu's own information</span></h2></div>
+    <p class="controls-note">Tap a question. Grounded answers show their source. Anything not in Ritu's published facts — or about another child — is refused plainly and left for her.</p>
+    <div class="q-list" id="qList"></div>
+    <div class="answer-box" id="answerBox"><p class="dim">No question picked yet.</p></div>
+  </section>
+</main>
+
+<section class="panel bench" aria-label="RegisterBench-30">
+  <div class="panel-head">
+    <h2>RegisterBench-30 <span class="dim">the 18 register rows + the 12 parent questions, each with the handling Ritu's rules require</span></h2>
+    <button class="btn-bench" id="benchBtn">Re-run the bench in this browser</button>
+  </div>
+  <p class="bench-out" id="benchOut">Measured 28 Nov 2026 with the same engine this page runs: 30/30 handled as expected — reminders drafted 7 · balance drafted 1 · correctly left alone 6 · stopped for Ritu 3 · duplicate flagged 1 · questions answered 8 · refused (privacy) 1 · refused (not in her information) 3. Draft truth check: every rupee figure in every draft comes from that student's own row — 0 invented figures.</p>
+</section>
+
+<section class="panel limits" aria-label="Honest limits">
+  <h2 class="section-title">Honest limits</h2>
+  <ul>
+    <li><strong>Sample data.</strong> Ritu, her students and these questions are invented for this demo and labelled as such. A real deployment reads her actual register with her permission.</li>
+    <li><strong>Sending is a sandbox here.</strong> “Mark sent” proves the flow; no real message leaves this page. In real use, sending would go through her own WhatsApp with the same approve-first rule.</li>
+    <li><strong>The agent drafts in three languages</strong> (English, Hindi, Hinglish) because that is what her register records per family. It does not translate anything else, and it does not soften or reword a figure.</li>
+    <li><strong>Questions are matched to topics, not understood.</strong> A question phrased in a way the matcher does not recognise gets the honest refusal and goes to Ritu — a wrong answer is treated as worse than no answer.</li>
+    <li><strong>3D is not used:</strong> the product's real thing is a paper register and a queue of drafts. A 3D scene would be decoration here, so there is none.</li>
+  </ul>
+</section>
+
+<footer>
+  FeeDesk — built for “Agents that act. Systems that answer.” (StudentChakra), 28–30 Nov 2026 · Team Abhi Solo · Deterministic engine, no model calls · Sample data only.
+</footer>
+
+<script src="data.js"></script>
+<script src="register30.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

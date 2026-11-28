@@ -1,0 +1,54 @@
+{
+  "bench": "RegisterBench-30",
+  "runAt": "2026-11-28T00:51:35.476Z",
+  "items": 30,
+  "correct": 30,
+  "rowOutcomes": {
+    "s01": "reminder_drafted",
+    "s02": "no_action",
+    "s03": "balance_drafted",
+    "s04": "needs_ritu",
+    "s05": "reminder_drafted",
+    "s06": "flagged_duplicate",
+    "s07": "no_action",
+    "s08": "reminder_drafted",
+    "s09": "needs_ritu",
+    "s10": "no_action",
+    "s11": "reminder_drafted",
+    "s12": "no_action",
+    "s13": "needs_ritu",
+    "s14": "reminder_drafted",
+    "s15": "reminder_drafted",
+    "s16": "no_action",
+    "s17": "no_action",
+    "s18": "reminder_drafted"
+  },
+  "rowCounts": {
+    "reminder_drafted": 7,
+    "no_action": 6,
+    "balance_drafted": 1,
+    "needs_ritu": 3,
+    "flagged_duplicate": 1
+  },
+  "answerOutcomes": {
+    "q01": "answered",
+    "q02": "answered",
+    "q03": "answered",
+    "q04": "answered",
+    "q05": "answered",
+    "q06": "refused_privacy",
+    "q07": "refused_unknown",
+    "q08": "answered",
+    "q09": "answered",
+    "q10": "refused_unknown",
+    "q11": "answered",
+    "q12": "refused_unknown"
+  },
+  "answerCounts": {
+    "answered": 8,
+    "refused_privacy": 1,
+    "refused_unknown": 3
+  },
+  "draftsChecked": 8,
+  "draftFiguresNotFromRow": 0
+}
