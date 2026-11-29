@@ -9,7 +9,7 @@
 <body>
 <div class="bg" aria-hidden="true"></div>
 
-<header class="topbar">
+<header class="masthead">
   <div class="brand">
     <div class="seal" aria-hidden="true">FD</div>
     <div>
@@ -17,72 +17,72 @@
       <p class="tag">Ritu Sharma teaches maths to 24 students in 3 batches. Two jobs eat her evenings: chasing November's fees, and answering the same parent questions. FeeDesk does both — and stops, out loud, at everything it is unsure of.</p>
     </div>
   </div>
-  <div class="top-right">
-    <span class="pill pill-sample">SAMPLE DATA — RITU AND HER STUDENTS ARE INVENTED FOR THIS DEMO</span>
-    <span class="pill" id="statusPill">DESK · NOT STARTED</span>
+  <div class="mast-right">
+    <span class="stamp-note">SAMPLE DATA — RITU AND HER STUDENTS ARE INVENTED FOR THIS DEMO</span>
+    <span class="status-line" id="statusPill">DESK · NOT STARTED</span>
   </div>
 </header>
 
-<section class="story" aria-label="The story in three lines">
-  <div class="story-cell">
+<section class="account" aria-label="The story in three lines">
+  <div class="account-cell">
     <h2>The problem</h2>
     <p>Every month Ritu copies her paper register into WhatsApp messages, one parent at a time, and retypes the same answers about timings, fees and holidays every evening.</p>
   </div>
-  <div class="story-arrow" aria-hidden="true">→</div>
-  <div class="story-cell">
+  <div class="account-cell">
     <h2>What FeeDesk does</h2>
     <p>It reads the register and drafts each reminder from that student's own row — fee, part payment, language. Parents' questions are answered only from Ritu's published facts, with the source shown. Nothing is sent without her tap.</p>
   </div>
-  <div class="story-arrow" aria-hidden="true">→</div>
-  <div class="story-cell">
+  <div class="account-cell">
     <h2>The outcome</h2>
     <p>On this sample register: 8 drafts ready for her tap, 6 students correctly left alone, 4 rows stopped and explained — a duplicate, a likely typo, a missing number, a name shared by three boys.</p>
   </div>
 </section>
 
-<section class="proof" aria-label="Measured proof">
-  <div class="proof-cell"><span class="proof-num">30/30</span><span class="proof-label">RegisterBench-30 cases handled as Ritu's rules require</span></div>
-  <div class="proof-cell"><span class="proof-num">8</span><span class="proof-label">drafts drafted from the register's own rows</span></div>
-  <div class="proof-cell"><span class="proof-num">4</span><span class="proof-label">rows stopped and explained — a duplicate, a likely typo, a missing number, a shared name</span></div>
-  <div class="proof-cell"><span class="proof-num">0</span><span class="proof-label">invented figures — every rupee in every draft comes from that student's own row</span></div>
-  <p class="proof-note">Measured 28 Nov 2026 with the same engine this page runs — the full bench is at the bottom of this page and re-runs in your browser.</p>
+<section class="register-book" aria-label="November fee register">
+  <div class="register-head">
+    <h2>November fee register</h2>
+    <span class="dim">18 rows · sample data · fees due by the 10th</span>
+  </div>
+  <div id="batchBars"></div>
+
+  <div class="desk-tools">
+    <div class="controls">
+      <button class="btn-run" id="prepareBtn">Prepare drafts from the register</button>
+      <button class="btn-stop" id="stopBtn" disabled>STOP</button>
+    </div>
+    <p class="controls-note">The desk's tools, clipped to the register's head. Preparation works row by row down this page — STOP works while it runs. Drafts appear below the register; approve one, mark it sent (sandbox only), or undo from the log.</p>
+  </div>
+
+  <div class="col-head" aria-hidden="true">
+    <span>№</span><span>Student</span><span>Batch · fee · paid</span><span class="col-entry">The desk's entry</span>
+  </div>
+  <ul class="register-list" id="registerList"></ul>
+
+  <div class="totals">
+    <div class="total-cell"><span class="total-num">30/30</span><span class="total-label">RegisterBench-30 cases handled as Ritu's rules require</span></div>
+    <div class="total-cell"><span class="total-num">8</span><span class="total-label">drafts drafted from the register's own rows</span></div>
+    <div class="total-cell"><span class="total-num">4</span><span class="total-label">rows stopped and explained — a duplicate, a likely typo, a missing number, a shared name</span></div>
+    <div class="total-cell"><span class="total-num">0</span><span class="total-label">invented figures — every rupee in every draft comes from that student's own row</span></div>
+    <span class="stamp" aria-hidden="true">Checked · RegisterBench-30 · 30/30</span>
+    <p class="totals-note">The register's own foot row. Measured 28 Nov 2026 with the same engine this page runs — the full bench is at the bottom of this page and re-runs in your browser.</p>
+  </div>
 </section>
 
-<section class="lenses" aria-label="How FeeDesk is judged">
-  <div class="lens"><h3>Failure modes</h3><p>A duplicate row, a Rs 200 typo, a missing phone number, two Rohan Vermas — the agent stops on each and says why, instead of sending a wrong message.</p></div>
-  <div class="lens"><h3>Human oversight</h3><p>Every draft waits. Nothing is sent — in a real setup or this sandbox — until Ritu taps approve on that exact message.</p></div>
-  <div class="lens"><h3>Intervention</h3><p>The STOP button halts draft preparation mid-register. Rows not yet checked stay unchecked, and the halt is written in the log.</p></div>
-  <div class="lens"><h3>Reversibility</h3><p>Every action sits in the log with an undo. Approvals and sends can be taken back, one step at a time, in order.</p></div>
-</section>
-
-<main class="desk-grid">
-  <section class="panel" aria-label="Fee register">
-    <div class="panel-head"><h2>November fee register <span class="dim">18 rows · sample data</span></h2></div>
-    <div id="batchBars"></div>
-    <ul class="register-list" id="registerList"></ul>
+<main class="desk-cols">
+  <section class="panel" aria-label="Drafts">
+    <div class="panel-head">
+      <h2>Reminders <span class="dim">the agent drafts, Ritu sends</span></h2>
+    </div>
+    <div id="draftsBox"><p class="dim">No drafts yet. Press “Prepare drafts”.</p></div>
   </section>
 
-  <div>
-    <section class="panel" aria-label="Drafts">
-      <div class="panel-head">
-        <h2>Reminders <span class="dim">the agent drafts, Ritu sends</span></h2>
-      </div>
-      <div class="controls">
-        <button class="btn-run" id="prepareBtn">Prepare drafts from the register</button>
-        <button class="btn-stop" id="stopBtn" disabled>STOP</button>
-      </div>
-      <p class="controls-note">Preparation works row by row. STOP works while it runs. A draft below is a real draft from the engine — approve it, mark it sent (sandbox only), or undo from the log.</p>
-      <div id="draftsBox"><p class="dim">No drafts yet. Press “Prepare drafts”.</p></div>
-    </section>
-
-    <section class="panel" aria-label="Action log">
-      <div class="panel-head">
-        <h2>Action log <span class="dim">everything, in order</span></h2>
-        <button class="btn-undo" id="undoBtn" disabled>Undo last action</button>
-      </div>
-      <ul class="log-list" id="logList"><li class="dim">Nothing has happened yet.</li></ul>
-    </section>
-  </div>
+  <section class="panel" aria-label="Action log">
+    <div class="panel-head">
+      <h2>Action log <span class="dim">everything, in order</span></h2>
+      <button class="btn-undo" id="undoBtn" disabled>Undo last action</button>
+    </div>
+    <ul class="log-list" id="logList"><li class="dim">Nothing has happened yet.</li></ul>
+  </section>
 
   <section class="panel" aria-label="Parent questions">
     <div class="panel-head"><h2>Parents ask <span class="dim">answered only from Ritu's own information</span></h2></div>
@@ -91,6 +91,13 @@
     <div class="answer-box" id="answerBox"><p class="dim">No question picked yet.</p></div>
   </section>
 </main>
+
+<section class="lenses" aria-label="How FeeDesk is judged">
+  <div class="lens"><h3>Failure modes</h3><p>A duplicate row, a Rs 200 typo, a missing phone number, two Rohan Vermas — the agent stops on each and says why, instead of sending a wrong message.</p></div>
+  <div class="lens"><h3>Human oversight</h3><p>Every draft waits. Nothing is sent — in a real setup or this sandbox — until Ritu taps approve on that exact message.</p></div>
+  <div class="lens"><h3>Intervention</h3><p>The STOP button halts draft preparation mid-register. Rows not yet checked stay unchecked, and the halt is written in the log.</p></div>
+  <div class="lens"><h3>Reversibility</h3><p>Every action sits in the log with an undo. Approvals and sends can be taken back, one step at a time, in order.</p></div>
+</section>
 
 <section class="panel bench" aria-label="RegisterBench-30">
   <div class="panel-head">

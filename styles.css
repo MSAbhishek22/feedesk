@@ -1,10 +1,13 @@
-/* FeeDesk — a teacher's register, on paper.
-   Background: a warm cream field built from two placed stops (the
-   gradients lesson: position the stops, don't guess), ruled with the
-   faint horizontal lines of a ledger page — the texture comes from the
-   product's own scene, a paper register, not from any image.
-   Ink is a teacher's deep green; the accent is the maroon of a
-   corrected notebook. All colours are FeeDesk's own. */
+/* FeeDesk — "The Open Register" (see FEEDESK_DESIGN_CONSTITUTION.md).
+   The page is Ritu's November fee register opened flat: ruled ledger
+   lines, a red margin rule, tabular figures, and the proof written as
+   the register's own foot row under a double rule — stamped.
+   Background: a warm cream field with the faint horizontal ruling of
+   a ledger page, built from placed gradient stops. Ink is a teacher's
+   deep green; the accent is the maroon of a corrected notebook.
+   All colours are FeeDesk's own. No boxes where a rule will do:
+   borders were turned off first, and only the register's own rules
+   were turned back on. */
 
 * { box-sizing: border-box; }
 
@@ -23,6 +26,7 @@
 html, body { margin: 0; padding: 0; }
 body {
   font-family: "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  font-size: 16px; /* pinned: 16px and 20px browser roots render the same book */
   color: var(--ink);
   min-height: 100vh;
   position: relative;
@@ -35,97 +39,83 @@ body {
     linear-gradient(165deg, #faf5ea 0%, #f6ecd4 55%, #efdfba 100%);
 }
 
-/* One centred measure for the whole page — a register page has margins.
-   Sections keep their own inner padding; the bench and limits panels
-   align their edges with the desk panels inside the grid. */
-.topbar, .story, .lenses, .proof, .desk-grid, footer {
+/* One centred measure — a register page has margins. */
+.masthead, .account, .desk-cols, .lenses, footer {
   max-width: 1240px; margin-left: auto; margin-right: auto;
 }
-
-.topbar {
-  display: flex; justify-content: space-between; align-items: flex-start;
-  gap: 16px; flex-wrap: wrap; padding: 22px 26px 4px;
+.register-book, .bench, .limits {
+  width: min(1188px, calc(100% - 52px)); margin-left: auto; margin-right: auto;
 }
-.brand { display: flex; gap: 14px; align-items: flex-start; max-width: 860px; }
+
+/* ---------- The book's title line ---------- */
+.masthead {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  gap: 16px; flex-wrap: nowrap; padding: 22px 26px 6px;
+}
+.brand { display: flex; gap: 14px; align-items: flex-start; max-width: 860px; min-width: 0; }
 .seal {
   width: 46px; height: 46px; flex: none; border-radius: 50%;
   border: 2px solid var(--maroon); color: var(--maroon);
   display: flex; align-items: center; justify-content: center;
   font-family: Georgia, serif; font-weight: 700; font-size: 17px;
   background: rgba(255, 253, 246, 0.7);
+  box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3.5px rgba(138, 51, 36, 0.55);
 }
 .brand h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 34px; color: var(--green); }
 .tag { margin: 3px 0 0; color: #43503c; font-size: 14.5px; line-height: 1.5; }
-.top-right { display: flex; gap: 8px; flex-wrap: wrap; }
-.pill {
-  font-family: var(--mono); font-size: 11px; letter-spacing: 0.3px;
-  border: 1px solid var(--line); border-radius: 999px; padding: 5px 11px;
-  color: var(--dim); background: rgba(255, 253, 246, 0.85);
+.mast-right { display: flex; flex-direction: column; align-items: flex-end; gap: 9px; }
+.stamp-note {
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.4px; line-height: 1.5;
+  color: var(--amber); border: 1.5px solid var(--amber); border-radius: 3px;
+  padding: 5px 10px; max-width: 320px; text-align: center;
+  transform: rotate(-1.4deg); background: rgba(255, 253, 246, 0.75);
 }
-.pill-sample { color: var(--amber); border-color: #cdb877; }
+.status-line {
+  font-family: var(--mono); font-size: 11px; letter-spacing: 0.4px;
+  color: var(--dim); border-bottom: 1px solid var(--line); padding-bottom: 3px;
+}
 
-.story, .lenses { display: flex; gap: 12px; flex-wrap: wrap; padding: 12px 26px 2px; }
-.story-cell, .lens {
-  background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 13px 15px;
+/* ---------- The month's account: three ruled columns ---------- */
+.account {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  padding: 10px 26px 14px;
 }
-.story-cell { flex: 1 1 250px; }
-.lens { flex: 1 1 210px; }
-.story-cell h2, .lens h3 {
-  margin: 0 0 5px; font-size: 12.5px; text-transform: uppercase; letter-spacing: 1.1px;
+.account-cell { padding: 4px 20px 2px; border-left: 1px solid var(--line); }
+.account-cell:first-child { padding-left: 0; border-left: none; }
+.account-cell:last-child { padding-right: 0; }
+.account-cell h2 {
+  margin: 0 0 5px; font-size: 12.5px; text-transform: uppercase;
+  letter-spacing: 1.1px; color: var(--maroon);
 }
-.story-cell h2 { color: var(--maroon); }
-.lens h3 { color: var(--green); }
-.story-cell p, .lens p { margin: 0; font-size: 14px; line-height: 1.5; }
-.story-arrow { align-self: center; color: var(--dim); font-size: 19px; }
+.account-cell p { margin: 0; font-size: 14px; line-height: 1.5; }
 
-/* The proof strip — the bench's own numbers, in the opening, labelled
-   as measured. A summary of the RegisterBench-30 panel below, not a
-   claim of its own. */
-.proof { display: flex; gap: 12px; flex-wrap: wrap; padding: 14px 26px 4px; }
-.proof-cell { flex: 1 1 210px; border-top: 1px solid var(--line); padding-top: 9px; }
-.proof-num {
-  display: block; font-family: Georgia, "Times New Roman", serif;
-  font-size: 27px; font-weight: 700; color: var(--green);
-}
-.proof-label { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--dim); }
-.proof-note { flex: 1 1 100%; margin: 2px 0 0; font-size: 12.5px; color: var(--dim); }
-
-.desk-grid {
-  display: grid; grid-template-columns: 350px 1fr 330px; gap: 14px; padding: 14px 26px;
-}
-@media (max-width: 1150px) { .desk-grid { grid-template-columns: 1fr 1fr; } }
-@media (max-width: 740px) { .desk-grid { grid-template-columns: 1fr; } }
-
-.panel {
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: 10px; padding: 14px 16px; margin-bottom: 14px;
+/* ---------- The open register ---------- */
+.register-book {
+  background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+  padding: 18px 24px 14px; margin-top: 6px; margin-bottom: 4px;
   box-shadow: 0 1px 3px rgba(90, 70, 20, 0.08);
 }
-.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-.panel-head h2 { margin: 0; font-size: 15.5px; font-family: Georgia, serif; color: var(--green); }
+.register-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.register-head h2 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 21px; color: var(--green); }
 .dim { color: var(--dim); font-size: 12.5px; font-weight: normal; }
 
 .batch-bar { margin-bottom: 9px; font-size: 12.5px; }
-.batch-bar .bar-label { display: flex; justify-content: space-between; color: #43503c; margin-bottom: 3px; }
-.batch-bar .track { height: 8px; border-radius: 99px; background: #eee2c4; overflow: hidden; }
-.batch-bar .fill { height: 100%; background: var(--green); border-radius: 99px; transition: width 0.4s ease; }
+.batch-bar:first-child { margin-top: 12px; }
+.batch-bar .bar-label { display: flex; justify-content: space-between; color: #43503c; margin-bottom: 3px; font-variant-numeric: tabular-nums; }
+.batch-bar .track { height: 7px; border-radius: 2px; background: #eee2c4; overflow: hidden; }
+.batch-bar .fill { height: 100%; background: var(--green); border-radius: 2px; transition: width 0.4s ease; }
 
-.register-list { list-style: none; margin: 8px 0 0; padding: 0; }
-.register-list li { border-bottom: 1px solid #eee2c4; padding: 8px 2px; }
-.register-list li:last-child { border-bottom: none; }
-.register-list .rname { font-weight: 600; font-size: 14px; }
-.register-list .rmeta { display: block; font-size: 12px; color: var(--dim); margin-top: 1px; }
-.chip {
-  display: inline-block; margin-top: 5px; font-family: var(--mono); font-size: 10.8px;
-  border-radius: 999px; padding: 2.5px 9px; border: 1px solid var(--line); color: var(--dim);
+/* The desk's tools, clipped to the register's head. */
+.desk-tools {
+  display: flex; gap: 18px; align-items: flex-start;
+  border-top: 1px solid var(--line); margin-top: 12px; padding-top: 13px;
 }
-.chip.no_action { color: var(--green); border-color: #9db8a4; }
-.chip.reminder_drafted, .chip.balance_drafted { color: var(--amber); border-color: #cdb877; }
-.chip.needs_ritu, .chip.flagged_duplicate { color: var(--maroon); border-color: #d3a294; }
-li.active { background: #fdf6df; }
+.controls { display: flex; gap: 10px; flex-wrap: wrap; flex: none; }
+.desk-tools .controls-note { margin: 1px 0 0; }
+.controls-note { color: var(--dim); font-size: 12.8px; line-height: 1.5; }
 
-.controls { display: flex; gap: 10px; flex-wrap: wrap; }
-button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid var(--line); background: var(--card); }
+button { font: inherit; cursor: pointer; border-radius: 5px; border: 1px solid var(--line); background: var(--card); color: var(--ink); }
+button:focus-visible { outline: 2px solid var(--maroon); outline-offset: 2px; }
 .btn-run { background: var(--green); color: #f4efe0; border-color: #123325; font-weight: 700; padding: 10px 15px; }
 .btn-run:disabled { opacity: 0.45; cursor: default; }
 .btn-stop { background: #f7e3dc; color: var(--maroon); border-color: #d3a294; font-weight: 700; padding: 10px 15px; }
@@ -133,11 +123,86 @@ button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid v
 .btn-undo { color: var(--green); border-color: #9db8a4; padding: 6px 12px; font-size: 13px; }
 .btn-undo:disabled { opacity: 0.4; cursor: default; }
 .btn-bench { color: var(--maroon); border-color: #d3a294; padding: 7px 12px; font-size: 13px; }
-.controls-note { color: var(--dim); font-size: 12.8px; line-height: 1.5; }
+
+/* Column head — the register's own ruling, decoration only. */
+.col-head {
+  display: grid; grid-template-columns: 35px minmax(150px, 0.62fr) 2.1fr auto;
+  column-gap: 14px; padding: 12px 2px 6px;
+  border-bottom: 2px solid var(--green);
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--dim);
+}
+.col-head .col-entry { text-align: right; }
+
+/* Rows: numbered in the folio column, left of the red margin rule. */
+.register-list {
+  list-style: none; margin: 0; padding: 0; counter-reset: row;
+  background: linear-gradient(90deg,
+    transparent 0, transparent 48px,
+    rgba(138, 51, 36, 0.45) 48px, rgba(138, 51, 36, 0.45) 49.5px,
+    transparent 49.5px);
+}
+.register-list li {
+  display: grid; grid-template-columns: 35px minmax(150px, 0.62fr) 2.1fr auto;
+  column-gap: 14px; align-items: baseline;
+  padding: 7px 2px; border-bottom: 1px solid #eee2c4;
+}
+.register-list li:last-child { border-bottom: none; }
+.register-list li::before {
+  counter-increment: row; content: counter(row, decimal-leading-zero);
+  font-family: var(--mono); font-size: 11px; color: var(--dim);
+}
+.register-list .rname { font-weight: 600; font-size: 14px; }
+.register-list .rmeta { display: block; font-size: 12.5px; color: var(--dim); font-variant-numeric: tabular-nums; }
+.chip-slot { text-align: right; }
+.chip {
+  display: inline-block; font-family: var(--mono); font-size: 10.8px;
+  border-radius: 3px; padding: 2.5px 8px; border: 1px solid var(--line); color: var(--dim);
+  text-transform: uppercase; letter-spacing: 0.3px;
+}
+.chip.no_action { color: var(--green); border-color: #9db8a4; }
+.chip.reminder_drafted, .chip.balance_drafted { color: var(--amber); border-color: #cdb877; }
+.chip.needs_ritu, .chip.flagged_duplicate { color: var(--maroon); border-color: #d3a294; }
+/* The row the desk is checking gets the pencil rule. */
+.register-list li.active { background: #fdf3cd; }
+.register-list li.active .rname {
+  background-image: linear-gradient(transparent 60%, rgba(201, 150, 20, 0.45) 60%);
+}
+
+/* The foot of the register: hand-totalled, under a double rule, stamped. */
+.totals {
+  position: relative; margin-top: 6px; padding-top: 13px;
+  border-top: 4px double #43503c;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+}
+.total-num {
+  display: block; font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px; font-weight: 700; color: var(--green);
+  font-variant-numeric: tabular-nums;
+}
+.total-label { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.45; color: var(--dim); }
+.stamp {
+  position: absolute; right: 4px; top: -15px; transform: rotate(-2.5deg);
+  font-family: var(--mono); font-size: 10.5px; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--maroon);
+  border: 1.5px solid var(--maroon); outline: 1.5px solid rgba(138, 51, 36, 0.6);
+  outline-offset: 2.5px; border-radius: 3px; padding: 5px 10px;
+  background: rgba(255, 253, 246, 0.94);
+}
+.totals-note { grid-column: 1 / -1; margin: 0; font-size: 12.5px; color: var(--dim); }
+
+/* ---------- The desk's working papers ---------- */
+.desk-cols {
+  display: grid; grid-template-columns: 1.15fr 1fr 1fr; gap: 28px;
+  padding: 16px 26px 2px;
+}
+.panel { border-top: 1px solid var(--line); padding-top: 12px; margin-bottom: 16px; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.panel-head h2 { margin: 0; font-size: 15.5px; font-family: Georgia, serif; color: var(--green); }
 
 .draft {
-  border: 1px solid var(--line); border-left: 4px solid var(--amber);
-  border-radius: 8px; padding: 11px 13px; margin-bottom: 10px; background: #fffef9;
+  border: 1px solid var(--line); border-left: 3px solid var(--amber);
+  border-radius: 4px; padding: 10px 12px; margin-bottom: 10px; background: #fffef9;
 }
 .draft.sent { border-left-color: var(--green); }
 .draft-head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
@@ -150,46 +215,100 @@ button { font: inherit; cursor: pointer; border-radius: 8px; border: 1px solid v
 .btn-approve { background: var(--green); color: #f4efe0; border-color: #123325; }
 .btn-send { color: var(--green); border-color: #9db8a4; }
 
-.log-list { list-style: none; margin: 0; padding: 0; font-size: 13.3px; line-height: 1.5; max-height: 300px; overflow-y: auto; }
+.log-list { list-style: none; margin: 0; padding: 0; font-size: 13.3px; line-height: 1.5; max-height: 320px; overflow-y: auto; }
 .log-list li { padding: 6px 0; border-bottom: 1px dashed #e7dcc0; }
 .log-list li:last-child { border-bottom: none; }
 .log-list li.undone { color: var(--dim); text-decoration: line-through; }
 
 .q-list { display: flex; flex-direction: column; gap: 7px; margin-bottom: 12px; }
-.q-btn { text-align: left; padding: 8px 11px; font-size: 13.5px; background: #fffef9; }
+.q-btn { text-align: left; padding: 8px 11px; font-size: 13.5px; background: #fffef9; border-radius: 4px; }
 .q-btn:hover { border-color: var(--green); }
 .q-btn .q-asker { display: block; font-size: 11.5px; color: var(--dim); margin-top: 2px; }
-.answer-box { border: 1px solid var(--line); border-radius: 8px; padding: 12px 13px; background: #fdf8ea; min-height: 90px; }
+.answer-box { border: 1px solid var(--line); border-radius: 4px; padding: 12px 13px; background: #fdf8ea; min-height: 90px; }
 .answer-box .a-status { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
 .answer-box .a-status.answered { color: var(--green); }
 .answer-box .a-status.refused_privacy, .answer-box .a-status.refused_unknown { color: var(--maroon); }
 .answer-box .a-text { margin: 6px 0 0; font-size: 14.3px; line-height: 1.55; }
 .answer-box .a-source { margin: 7px 0 0; font-size: 12.3px; color: var(--dim); }
 
-.bench, .limits { width: min(1188px, calc(100% - 52px)); margin: 2px auto 14px; }
-.bench-out { font-size: 14px; line-height: 1.6; white-space: pre-wrap; }
-.section-title { font-size: 17px; margin: 6px 0 10px; font-family: Georgia, serif; color: var(--green); }
+/* ---------- The judging lenses: ruled columns, no boxes ---------- */
+.lenses {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  padding: 6px 26px 4px;
+}
+.lens { padding: 4px 18px 2px; border-left: 1px solid var(--line); }
+.lens:first-child { padding-left: 0; border-left: none; }
+.lens:last-child { padding-right: 0; }
+.lens h3 {
+  margin: 0 0 5px; font-size: 12.5px; text-transform: uppercase;
+  letter-spacing: 1.1px; color: var(--green);
+}
+.lens p { margin: 0; font-size: 14px; line-height: 1.5; }
+
+/* ---------- The audit page and the honest limits ---------- */
+.bench, .limits { margin-top: 10px; }
+.bench-out {
+  font-size: 13.8px; line-height: 1.65; white-space: pre-wrap;
+  border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px;
+  background-color: #fffdf6;
+  background-image: repeating-linear-gradient(0deg, transparent 0, transparent 23px, rgba(30, 70, 52, 0.055) 23px, rgba(30, 70, 52, 0.055) 24px);
+}
+.section-title { font-size: 17px; margin: 2px 0 10px; font-family: Georgia, serif; color: var(--green); }
 .limits ul { line-height: 1.6; font-size: 14.3px; padding-left: 20px; margin: 0; }
-footer { padding: 6px 26px 26px; color: var(--dim); font-size: 12.5px; }
+footer { padding: 8px 26px 26px; color: var(--dim); font-size: 12.5px; border-top: 1px solid var(--line); margin-top: 6px; }
+
+/* ---------- Responsive: the book stays the book ---------- */
+@media (max-width: 1150px) {
+  .desk-cols { grid-template-columns: 1fr 1fr; }
+  .desk-cols > .panel:last-child { grid-column: 1 / -1; }
+  .lenses { grid-template-columns: 1fr 1fr; row-gap: 14px; }
+  .lens:nth-child(3) { padding-left: 0; border-left: none; }
+}
+@media (max-width: 900px) {
+  .totals { grid-template-columns: 1fr 1fr; }
+  .stamp { position: static; grid-column: 1 / -1; justify-self: start; transform: rotate(-1.6deg); margin-top: 2px; }
+}
+@media (max-width: 740px) {
+  .masthead { flex-direction: column; }
+  .masthead, .account, .desk-cols, .lenses { padding-left: 16px; padding-right: 16px; }
+  footer { padding-left: 16px; padding-right: 16px; }
+  .register-book, .bench, .limits { width: calc(100% - 32px); }
+  .register-book { padding: 14px 16px 12px; }
+  .mast-right { align-items: flex-start; }
+  .brand h1 { font-size: 29px; }
+  .tag { font-size: 13.5px; line-height: 1.45; }
+  .account { grid-template-columns: 1fr; row-gap: 8px; padding-top: 6px; padding-bottom: 10px; }
+  .account-cell { padding: 0; border-left: none; }
+  .account-cell p { font-size: 13.5px; }
+  /* Phone: the desk's tools move above the batch summary lines, so
+     Prepare sits on the first screen with the register's head. */
+  .register-book { display: flex; flex-direction: column; }
+  .register-head { order: 1; }
+  .desk-tools { order: 2; flex-direction: column; gap: 8px; }
+  #batchBars { order: 3; margin-top: 12px; }
+  .col-head { order: 4; }
+  .register-list { order: 5; }
+  .totals { order: 6; }
+  .batch-bar { margin-bottom: 7px; }
+  .desk-cols { grid-template-columns: 1fr; }
+  .desk-cols > .panel:last-child { grid-column: auto; }
+  .lenses { grid-template-columns: 1fr; row-gap: 12px; }
+  .lens { padding: 0; border-left: none; }
+  .col-head { display: none; }
+  .register-list {
+    background: linear-gradient(90deg,
+      transparent 0, transparent 37px,
+      rgba(138, 51, 36, 0.45) 37px, rgba(138, 51, 36, 0.45) 38.5px,
+      transparent 38.5px);
+  }
+  .register-list li { grid-template-columns: 27px 1fr auto; column-gap: 11px; }
+  .register-list li::before { grid-row: 1; }
+  .register-list .rname { grid-column: 2; }
+  .register-list .chip-slot { grid-column: 3; grid-row: 1; }
+  .register-list .rmeta { grid-column: 2 / -1; }
+  .totals { grid-template-columns: 1fr 1fr; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   .batch-bar .fill { transition: none; }
-}
-
-/* Phone: the desk comes before the judging lenses, and the drafts
-   column leads the desk — the primary action is the first working
-   thing on the screen. CSS order only; the document is unchanged. */
-@media (max-width: 740px) {
-  body { display: flex; flex-direction: column; }
-  .desk-grid { order: 3; display: flex; flex-direction: column; }
-  .lenses { order: 4; }
-  .bench { order: 5; }
-  .limits { order: 6; }
-  footer { order: 7; }
-  .desk-grid > div { order: -1; }
-  .story-arrow { display: none; }
-  .topbar, .story, .lenses, .proof, .desk-grid { padding-left: 16px; padding-right: 16px; }
-  .bench, .limits { width: calc(100% - 32px); }
-  footer { padding-left: 16px; padding-right: 16px; }
-  .proof-cell { flex-basis: 40%; }
 }
