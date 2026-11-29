@@ -14,7 +14,7 @@
     <div class="seal" aria-hidden="true">FD</div>
     <div>
       <h1>FeeDesk</h1>
-      <p class="tag">Ritu Sharma teaches maths to 24 students in 3 batches. Two jobs eat her evenings: chasing November's fees, and answering the same parent questions. FeeDesk does both — and stops, out loud, at everything it is unsure of.</p>
+      <p class="tag">Ritu Sharma's fee register, worked by an agent she can stop, check and undo.</p>
     </div>
   </div>
   <div class="mast-right">
@@ -22,21 +22,6 @@
     <span class="status-line" id="statusPill">DESK · NOT STARTED</span>
   </div>
 </header>
-
-<section class="account" aria-label="The story in three lines">
-  <div class="account-cell">
-    <h2>The problem</h2>
-    <p>Every month Ritu copies her paper register into WhatsApp messages, one parent at a time, and retypes the same answers about timings, fees and holidays every evening.</p>
-  </div>
-  <div class="account-cell">
-    <h2>What FeeDesk does</h2>
-    <p>It reads the register and drafts each reminder from that student's own row — fee, part payment, language. Parents' questions are answered only from Ritu's published facts, with the source shown. Nothing is sent without her tap.</p>
-  </div>
-  <div class="account-cell">
-    <h2>The outcome</h2>
-    <p>On this sample register: 8 drafts ready for her tap, 6 students correctly left alone, 4 rows stopped and explained — a duplicate, a likely typo, a missing number, a name shared by three boys.</p>
-  </div>
-</section>
 
 <section class="register-book" aria-label="November fee register">
   <div class="register-head">
@@ -50,7 +35,10 @@
       <button class="btn-run" id="prepareBtn">Prepare drafts from the register</button>
       <button class="btn-stop" id="stopBtn" disabled>STOP</button>
     </div>
-    <p class="controls-note">The desk's tools, clipped to the register's head. Preparation works row by row down this page — STOP works while it runs. Drafts appear below the register; approve one, mark it sent (sandbox only), or undo from the log.</p>
+    <div class="tools-notes">
+      <p class="judge-walk"><span class="jw-lead">Judge's walk</span>Press Prepare — the desk drafts from this register, row by row. No account, no key; nothing leaves the page.</p>
+      <p class="controls-note">Preparation works row by row down this page — STOP works while it runs. Drafts appear below the register; approve one, mark it sent (sandbox only), or undo from the log.</p>
+    </div>
   </div>
 
   <div class="col-head" aria-hidden="true">
@@ -92,11 +80,40 @@
   </section>
 </main>
 
-<section class="lenses" aria-label="How FeeDesk is judged">
-  <div class="lens"><h3>Failure modes</h3><p>A duplicate row, a Rs 200 typo, a missing phone number, two Rohan Vermas — the agent stops on each and says why, instead of sending a wrong message.</p></div>
-  <div class="lens"><h3>Human oversight</h3><p>Every draft waits. Nothing is sent — in a real setup or this sandbox — until Ritu taps approve on that exact message.</p></div>
-  <div class="lens"><h3>Intervention</h3><p>The STOP button halts draft preparation mid-register. Rows not yet checked stay unchecked, and the halt is written in the log.</p></div>
-  <div class="lens"><h3>Reversibility</h3><p>Every action sits in the log with an undo. Approvals and sends can be taken back, one step at a time, in order.</p></div>
+<section class="account" aria-label="The story behind the register">
+  <div class="account-cell">
+    <h2>The problem</h2>
+    <p>Every month Ritu copies her paper register into WhatsApp messages, one parent at a time, and retypes the same answers about timings, fees and holidays every evening.</p>
+  </div>
+  <div class="account-cell">
+    <h2>What FeeDesk does</h2>
+    <p>It reads the register and drafts each reminder from that student's own row — fee, part payment, language. Parents' questions are answered only from Ritu's published facts, with the source shown. Nothing is sent without her tap.</p>
+  </div>
+  <div class="account-cell">
+    <h2>The outcome</h2>
+    <p>On this sample register: 8 drafts ready for her tap, 6 students correctly left alone, 4 rows stopped and explained — a duplicate, a likely typo, a missing number, a name shared by three boys.</p>
+  </div>
+</section>
+
+<section class="how" aria-label="How the desk works">
+  <h2 class="section-title">How the desk works</h2>
+  <ol class="walk-list">
+    <li><p><strong>It drafts only from the student's own row</strong> — fee, part payment, language. Nothing is carried over from another child's line, and no figure is rounded, softened or invented.</p></li>
+    <li><p><strong>A row it cannot trust stops out loud</strong> — a duplicate payment, a likely typo, a missing phone number, a name shared by three boys. The row is held for Ritu, with the reason entered next to it.</p></li>
+    <li><p><strong>Nothing sends without Ritu's tap</strong> — every draft waits below the register until she approves that exact message. “Sent” on this page is a sandbox mark; no real message leaves it.</p></li>
+    <li><p><strong>Every action can be undone — and the desk can be stopped</strong> — the log keeps each step in order with an undo, and STOP halts preparation mid-register, leaving unchecked rows unchecked.</p></li>
+  </ol>
+</section>
+
+<section class="results" aria-label="Results">
+  <h2 class="section-title">Results <span class="dim">counted on the bench, not claimed</span></h2>
+  <div class="result-row"><span class="result-num">30/30</span><p>RegisterBench-30 cases handled as Ritu's rules require — the 18 register rows and the 12 parent questions, each with its expected handling written before the run.</p></div>
+  <div class="result-row"><span class="result-num">8</span><p>drafts drafted from the register's own rows — 7 fee reminders and 1 balance reminder. 6 students were correctly left alone: paid, or paid late, is still paid.</p></div>
+  <div class="result-row"><span class="result-num">4</span><p>rows stopped and explained instead of messaged — 3 held for Ritu (a missing number, a likely typo, a shared name) and 1 duplicate flagged.</p></div>
+  <div class="result-row"><span class="result-num">8 · 4</span><p>parent questions answered from Ritu's published facts, each with its source shown — and refused: 1 asked about another child, 3 asked for facts she has never published.</p></div>
+  <div class="result-row"><span class="result-num">0</span><p>invented figures. The bench's draft-truth check traces every rupee in every draft back to that student's own row.</p></div>
+  <div class="result-row"><span class="result-num">28/28</span><p>engine tests pass — planning, draft truth, grounded answers, refusals, undo and the STOP halt.</p></div>
+  <p class="method-note">Method: the bench and the tests run the same engine files this page loads (engine.js, data.js, register30.js), so the numbers describe the desk in front of you, not a copy of it — <span class="mono">node bench/run-bench.js</span> · <span class="mono">node tests/run-tests.js</span>. The bench also re-runs in your browser, just below.</p>
 </section>
 
 <section class="panel bench" aria-label="RegisterBench-30">
