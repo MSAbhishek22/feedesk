@@ -46,7 +46,7 @@ body {
 .masthead, .account, .desk-cols, footer {
   max-width: 1240px; margin-left: auto; margin-right: auto;
 }
-.register-book, .bench, .limits, .how, .results {
+.register-book, .bench, .limits, .how, .results, .walk-gallery {
   width: min(1188px, calc(100% - 52px)); margin-left: auto; margin-right: auto;
 }
 
@@ -314,7 +314,7 @@ footer { padding: 8px 26px 26px; color: var(--dim); font-size: 12.5px; border-to
   .masthead { flex-direction: column; }
   .masthead, .account, .desk-cols { padding-left: 16px; padding-right: 16px; }
   footer { padding-left: 16px; padding-right: 16px; }
-  .register-book, .bench, .limits, .how, .results { width: calc(100% - 32px); }
+  .register-book, .bench, .limits, .how, .results, .walk-gallery { width: calc(100% - 32px); }
   .register-book { padding: 14px 16px 12px; }
   .mast-right { align-items: flex-start; }
   .brand h1 { font-size: 29px; }
@@ -360,4 +360,34 @@ footer { padding: 8px 26px 26px; color: var(--dim); font-size: 12.5px; border-to
 
 @media (prefers-reduced-motion: reduce) {
   .batch-bar .fill { transition: none; }
+}
+
+/* ---------- The register, walked (winner-pass gallery) ----------
+   The run's plates, pasted into the book as folio leaves: each shot
+   sits on the paler paper with a hairline rule, and its caption is
+   entered below in the register's own hand — a mono plate number,
+   then the claim the plate proves. No boxes where a rule will do. */
+.walk-gallery { margin-top: 18px; }
+.walk-gallery .plate {
+  margin: 0 0 18px; padding: 10px 10px 0;
+  background: var(--card); border: 1px solid var(--line); border-radius: 6px;
+}
+.walk-gallery .plate img {
+  display: block; width: 100%; height: auto; border-radius: 3px;
+  border-bottom: 1px solid var(--line);
+}
+.walk-gallery figcaption {
+  padding: 9px 4px 11px; font-size: 13.8px; line-height: 1.55; color: var(--ink);
+}
+.walk-gallery .plate-no {
+  font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+  letter-spacing: 1.1px; text-transform: uppercase; color: var(--maroon);
+  margin-right: 9px;
+}
+.walk-gallery .plate-pair {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 18px;
+}
+.walk-gallery .plate-pair .plate { margin-bottom: 18px; }
+@media (max-width: 740px) {
+  .walk-gallery .plate-pair { grid-template-columns: 1fr; gap: 0; }
 }
